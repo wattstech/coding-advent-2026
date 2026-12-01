@@ -28,12 +28,10 @@ ids = [
 ids_and_counts = {}
 
 for item_id in ids:
-    ids_and_counts[item_id] = ids.count(item_id)
+    ids_and_counts[item_id] = ids.count(item_id)bottom_3 = heapq.nsmallest(3, ids_and_counts, key=ids_and_counts.get)
 
-bottom_3 = heapq.nsmallest(3, ids_and_counts, key=ids_and_counts.get)
+top_3 = heapq.nlargest(3, ids_and_counts, key=ids_and_counts.get)
 
-print(bottom_3)
-
-answer = math.prod(bottom_3)
+answer = math.prod(top_3)
 
 print(answer)
